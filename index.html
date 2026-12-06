@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muninder Reddy Kandi | Senior Software Engineer</title>
+<meta name="description" content="Senior Software Engineer: Java, Spring Boot microservices, Kafka, React, Kubernetes, GitOps. 9+ years.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --panel-2: #1c2230; --border: #30363d;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --green: #3fb950;
+    --orange: #f0883e; --purple: #bc8cff; --yellow: #e3b341; --pink: #ff7b72;
+  }
+  [data-theme="light"] {
+    --bg: #f6f8fa; --panel: #ffffff; --panel-2: #f3f5f8; --border: #d0d7de;
+    --text: #1f2328; --muted: #57606a; --accent: #0969da; --green: #1a7f37;
+    --orange: #bc4c00; --purple: #8250df; --yellow: #9a6700; --pink: #cf222e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font: 15px/1.6 Inter, system-ui, sans-serif; transition: background .2s, color .2s; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* top bar */
+  .topbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .topbar-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 20px; height: 48px; overflow-x: auto; }
+  .dots { display: flex; gap: 6px; margin-right: 14px; flex-shrink: 0; }
+  .dots span { width: 11px; height: 11px; border-radius: 50%; }
+  .dots span:nth-child(1){background:#ff5f56}.dots span:nth-child(2){background:#ffbd2e}.dots span:nth-child(3){background:#27c93f}
+  .tab { font: 500 13px "JetBrains Mono", monospace; color: var(--muted); padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+  .tab:hover { background: var(--panel-2); color: var(--text); text-decoration: none; }
+  .tab .ext { color: var(--orange); }
+  .spacer { flex: 1; }
+  .btn { font: 500 13px "JetBrains Mono", monospace; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); padding: 5px 12px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 80px; }
+  section { margin-bottom: 56px; scroll-margin-top: 70px; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
+  .prompt { color: var(--green); font-size: 14px; margin-bottom: 10px; }
+  .prompt .cursor { display: inline-block; width: 8px; height: 16px; background: var(--green); vertical-align: middle; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .role { font-size: 18px; color: var(--muted); margin-bottom: 18px; }
+  .role b { color: var(--text); font-weight: 600; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font: 500 13px "JetBrains Mono", monospace; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--panel); color: var(--text); }
+  .chip:hover { border-color: var(--accent); text-decoration: none; }
+
+  .code { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .code-head { display: flex; justify-content: space-between; padding: 8px 14px; border-bottom: 1px solid var(--border); font: 12px "JetBrains Mono", monospace; color: var(--muted); background: var(--panel-2); }
+  .code pre { padding: 16px 18px; font: 13px/1.75 "JetBrains Mono", monospace; overflow-x: auto; }
+  .k{color:var(--pink)} .s{color:var(--accent)} .p{color:var(--orange)} .n{color:var(--purple)} .c{color:var(--muted);font-style:italic} .f{color:var(--yellow)}
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .stat .num { font: 700 26px "JetBrains Mono", monospace; color: var(--green); }
+  .stat .lbl { color: var(--muted); font-size: 13px; }
+
+  /* section headers */
+  .sh { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .sh h2 { font: 700 20px "JetBrains Mono", monospace; }
+  .sh h2 .hash { color: var(--accent); }
+  .sh .sub { color: var(--muted); font: 13px "JetBrains Mono", monospace; }
+
+  .summary li { list-style: none; position: relative; padding-left: 22px; margin-bottom: 8px; }
+  .summary li::before { content: "▹"; position: absolute; left: 0; color: var(--green); }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .skill-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .skill-card h3 { font: 600 13px "JetBrains Mono", monospace; color: var(--purple); margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font: 12px "JetBrains Mono", monospace; padding: 3px 9px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border); }
+
+  /* experience: git log */
+  .commit { position: relative; padding-left: 34px; margin-bottom: 28px; }
+  .commit::before { content: ""; position: absolute; left: 9px; top: 22px; bottom: -28px; width: 2px; background: var(--border); }
+  .commit:last-child::before { display: none; }
+  .node { position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--green); background: var(--bg); }
+  .commit.head .node { background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .meta { font: 12px "JetBrains Mono", monospace; color: var(--muted); margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .hashid { color: var(--yellow); }
+  .badge { font: 600 11px "JetBrains Mono", monospace; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--green); color: var(--green); }
+  .card h3 { font-size: 18px; }
+  .card h3 .at { color: var(--muted); font-weight: 500; }
+  .ctx { color: var(--muted); margin: 4px 0 12px; font-size: 14px; }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 6px; }
+  .card li::marker { color: var(--accent); }
+  .hl { color: var(--green); font-weight: 600; }
+  .stack { margin-top: 12px; }
+  details summary { cursor: pointer; font: 13px "JetBrains Mono", monospace; color: var(--accent); margin-top: 8px; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] summary .more { display: none; }
+  details:not([open]) summary .less { display: none; }
+
+  .edu { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  footer { text-align: center; color: var(--muted); font: 12px "JetBrains Mono", monospace; padding: 30px 0 10px; border-top: 1px solid var(--border); }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 34px; }
+  }
+
+  /* print = clean, ATS-friendly resume */
+  @media print {
+    :root, [data-theme="light"] { --bg:#fff; --panel:#fff; --panel-2:#fff; --border:#ccc; --text:#000; --muted:#444; --accent:#000; --green:#000; --purple:#000; }
+    body { font-size: 10.5pt; }
+    .topbar, .code, .stats, .prompt, footer, details summary { display: none !important; }
+    details > *:not(summary) { display: block !important; }
+    main { padding: 0; }
+    section { margin-bottom: 14px; }
+    .hero { display: block; }
+    h1 { font-size: 22pt; }
+    .card, .skill-card { border: none; padding: 0; }
+    .commit { padding-left: 0; margin-bottom: 12px; break-inside: avoid-page; }
+    .commit::before, .node { display: none; }
+    .skills { display: block; }
+    .skill-card { margin-bottom: 4px; }
+    .skill-card h3 { display: inline; }
+    .tags { display: inline; }
+    .tag { border: none; padding: 0; background: none; }
+    .tag:not(:last-child)::after { content: ","; }
+    .chip { border: none; padding: 0 8px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="dots"><span></span><span></span><span></span></div>
+    <a class="tab" href="#about">about<span class="ext">.java</span></a>
+    <a class="tab" href="#skills">skills<span class="ext">.yaml</span></a>
+    <a class="tab" href="#experience">git log</a>
+    <a class="tab" href="#education">education<span class="ext">.md</span></a>
+    <div class="spacer"></div>
+    <button class="btn" id="theme" title="Toggle theme">☀ light</button>
+    <button class="btn primary" onclick="window.print()" title="Save as PDF">↓ PDF</button>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section id="about">
+    <div class="hero">
+      <div>
+        <div class="prompt mono">~/resume $ whoami <span class="cursor"></span></div>
+        <h1>Muninder Reddy Kandi</h1>
+        <p class="role"><b>Senior Software Engineer</b> · Java Full Stack · Spring Boot Microservices · Cloud &amp; GitOps</p>
+        <div class="contacts">
+          <a class="chip" href="mailto:muninder.reddy.k@gmail.com">✉ muninder.reddy.k@gmail.com</a>
+          <span class="chip">📍 Texas, USA</span>
+        </div>
+      </div>
+      <div class="code">
+        <div class="code-head"><span>Engineer.java</span><span>Java 21</span></div>
+<pre><span class="k">public record</span> <span class="n">Engineer</span>(
+  <span class="p">name</span>    = <span class="s">"Muninder Reddy Kandi"</span>,
+  <span class="p">role</span>    = <span class="s">"Senior Software Engineer"</span>,
+  <span class="p">years</span>   = <span class="f">9</span>+,
+  <span class="p">core</span>    = <span class="k">List</span>.<span class="f">of</span>(<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>,
+                    <span class="s">"Kafka"</span>, <span class="s">"React"</span>),
+  <span class="p">ships</span>   = <span class="s">"K8s · OpenShift · Argo CD"</span>,
+  <span class="p">domains</span> = <span class="s">"Rail · Fintech · Insurance · Health"</span>
+) {}  <span class="c">// open to new opportunities</span></pre>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">9+</div><div class="lbl">years building enterprise systems</div></div>
+      <div class="stat"><div class="num">9</div><div class="lbl">apps migrated WebSphere → OpenShift</div></div>
+      <div class="stat"><div class="num">90%</div><div class="lbl">test coverage with AI-assisted testing</div></div>
+      <div class="stat"><div class="num">1d→20m</div><div class="lbl">regression time cut at Capital One</div></div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section>
+    <div class="sh"><h2><span class="hash">#</span> README</h2><span class="sub">professional summary</span></div>
+    <ul class="summary">
+      <li>Senior Software Engineer with <b>9+ years</b> building enterprise Java and Spring Boot applications for rail, financial services, insurance and healthcare: <b>BNSF Railway, Capital One, American Express, Nationwide, Mayo Clinic</b>.</li>
+      <li>Builds Spring Boot microservices and REST/GraphQL APIs, including reactive, non-blocking services with <b>Spring WebFlux</b> and <b>Project Reactor</b> for high-volume financial transactions.</li>
+      <li>Develops <b>Kafka</b>-based event-driven systems with AWS SQS for asynchronous, ordered processing across distributed services.</li>
+      <li>Delivers full-stack features with <b>React, Redux, Angular and TypeScript</b>, including micro-frontends for customer onboarding and agent portals.</li>
+      <li>Ships containers on <b>Docker, Kubernetes (EKS) and OpenShift</b> through CI/CD and GitOps pipelines in Jenkins, GitHub Actions and <b>Argo CD</b>.</li>
+      <li>Modernizes legacy Java (WebSphere → Open Liberty on OpenShift) and builds <b>custom GitHub Copilot skills</b> that automate migration and ServiceNow change reviews.</li>
+    </ul>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sh"><h2><span class="hash">#</span> skills.yaml</h2><span class="sub">tech stack</span></div>
+    <div class="skills">
+      <div class="skill-card"><h3>languages:</h3><div class="tags"><span class="tag">Java 8/17/21</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PL/SQL</span></div></div>
+      <div class="skill-card"><h3>backend:</h3><div class="tags"><span class="tag">Spring Boot</span><span class="tag">Spring WebFlux</span><span class="tag">Project Reactor</span><span class="tag">Spring Security</span><span class="tag">Spring Data</span><span class="tag">Spring Batch</span><span class="tag">Hibernate</span><span class="tag">Node.js</span></div></div>
+      <div class="skill-card"><h3>frontend:</h3><div class="tags"><span class="tag">React</span><span class="tag">Redux</span><span class="tag">Angular</span><span class="tag">React Router</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap</span></div></div>
+      <div class="skill-card"><h3>apis_and_messaging:</h3><div class="tags"><span class="tag">REST</span><span class="tag">GraphQL</span><span class="tag">WebClient</span><span class="tag">API Gateway</span><span class="tag">Micro-frontends</span><span class="tag">Apache Kafka</span><span class="tag">AWS SQS</span></div></div>
+      <div class="skill-card"><h3>cloud:</h3><div class="tags"><span class="tag">AWS EKS</span><span class="tag">ECS</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">CloudWatch</span><span class="tag">Secrets Manager</span><span class="tag">VPC</span><span class="tag">Elastic Beanstalk</span></div></div>
+      <div class="skill-card"><h3>containers:</h3><div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Red Hat OpenShift</span><span class="tag">Open Liberty</span><span class="tag">WebSphere</span><span class="tag">JBoss</span></div></div>
+      <div class="skill-card"><h3>ci_cd_gitops:</h3><div class="tags"><span class="tag">Argo CD</span><span class="tag">GitHub Actions</span><span class="tag">Jenkins</span><span class="tag">XL Release</span><span class="tag">Maven</span><span class="tag">Gradle</span><span class="tag">Git</span></div></div>
+      <div class="skill-card"><h3>databases:</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Oracle</span><span class="tag">DB2</span><span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">MongoDB</span><span class="tag">Cassandra</span></div></div>
+      <div class="skill-card"><h3>testing:</h3><div class="tags"><span class="tag">JUnit</span><span class="tag">Mockito</span><span class="tag">Spring Boot Test</span><span class="tag">Karate</span><span class="tag">Playwright</span><span class="tag">Cucumber</span><span class="tag">JMeter</span><span class="tag">K6</span></div></div>
+      <div class="skill-card"><h3>security_observability:</h3><div class="tags"><span class="tag">OAuth2</span><span class="tag">JWT</span><span class="tag">Checkmarx</span><span class="tag">Vault</span><span class="tag">Splunk</span><span class="tag">CloudWatch</span></div></div>
+      <div class="skill-card"><h3>ai_assisted_dev:</h3><div class="tags"><span class="tag">GitHub Copilot (Ask · Plan · Agent)</span><span class="tag">Custom Copilot skills</span></div></div>
+      <div class="skill-card"><h3>tools:</h3><div class="tags"><span class="tag">Agile/Scrum</span><span class="tag">JIRA</span><span class="tag">ServiceNow</span><span class="tag">Postman</span><span class="tag">IntelliJ</span><span class="tag">VS Code</span></div></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sh"><h2><span class="hash">#</span> git log --career</h2><span class="sub">professional experience</span></div>
+
+    <div class="commit head"><div class="node"></div>
+      <div class="card">
+        <div class="meta"><span class="hashid">a7f3e21</span><span>Apr 2026 – Present</span><span>Fort Worth, TX</span><span class="badge">HEAD → current</span></div>
+        <h3>Senior Software Engineer <span class="at">@ BNSF Railway</span></h3>
+        <p class="ctx">Distributed Java systems for core railroad operations · mentor a team of 4 engineers</p>
+        <ul>
+          <li>Migrated <span class="hl">9 Java applications</span> from IBM WebSphere to Open Liberty on Red Hat OpenShift for cloud-native deployment.</li>
+          <li>Built reusable <b>GitHub Copilot skills</b> and migration workflows that standardize modernization across teams, <span class="hl">cutting effort by 30%</span>.</li>
+          <li>Built Copilot skills integrated with <b>ServiceNow</b> that inspect Change Requests and automate change validation in engineering reviews.</li>
+          <li>Engineer Kafka producers and consumers for event-driven workflows that coordinate sequential steps and preserve message ordering.</li>
+          <li>Reached <span class="hl">90% test coverage</span> with JUnit, Mockito and Spring Boot Test, using AI-assisted testing.</li>
+        </ul>
+        <details>
+          <summary><span class="more">+ show more</span><span class="less">− show less</span></summary>
+          <ul>
+            <li>Develop and maintain Spring Boot microservices, REST APIs and integration services, from requirements through production support.</li>
+            <li>Containerize and deploy with Docker, Kubernetes and OpenShift; support CI/CD and GitOps with Jenkins, GitHub Actions, Argo CD, Gradle and Maven.</li>
+            <li>Analyze Checkmarx findings with AppSec, separating false positives from real vulnerabilities and planning safe remediation.</li>
+            <li>Build full-stack features with React, Angular and TypeScript connected to backend APIs.</li>
+            <li>Coordinate releases with infrastructure, cybersecurity, risk and routing teams, including credential provisioning across environments.</li>
+          </ul>
+        </details>
+        <div class="tags stack"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">OpenShift</span><span class="tag">Argo CD</span><span class="tag">GitHub Copilot</span></div>
+      </div>
+    </div>
+
+    <div class="commit"><div class="node"></div>
+      <div class="card">
+        <div class="meta"><span class="hashid">4c2b9d0</span><span>Jan 2021 – Mar 2026</span><span>Plano, TX</span></div>
+        <h3>Software Engineer <span class="at">@ Capital One</span></h3>
+        <p class="ctx">Auto Finance onboarding, loan enrollment, servicing and internal agent portals</p>
+        <ul>
+          <li>Built Java 17 / Spring Boot microservices for Auto Finance handling <span class="hl">thousands of transactions per day</span>.</li>
+          <li>Built reactive services with <b>Spring WebFlux</b> and WebClient, <span class="hl">reducing latency 25%</span> on high-volume external calls.</li>
+          <li>Automated testing with JUnit, Karate, Playwright and Cucumber, <span class="hl">cutting regression from 1 day to 20 minutes</span>.</li>
+          <li>Implemented domain events with Kafka and AWS SQS to decouple services, improving throughput and fault tolerance.</li>
+          <li>Built React/Redux/TypeScript micro-frontends for onboarding and agent portals.</li>
+        </ul>
+        <details>
+          <summary><span class="more">+ show more</span><span class="less">− show less</span></summary>
+          <ul>
+            <li>Developed GraphQL, REST and Node.js services, including search orchestration across multiple customer identifiers.</li>
+            <li>Deployed on Docker and Kubernetes (EKS) with HPA and AWS autoscaling to match transaction volume.</li>
+            <li>Secured APIs through API Gateway with OAuth2, JWT and API keys; added rate limiting, throttling and failover.</li>
+            <li>Implemented observability with CloudWatch and centralized logging.</li>
+            <li>Built Python scripts for data extraction, reporting and troubleshooting.</li>
+          </ul>
+        </details>
+        <div class="tags stack"><span class="tag">Java 17</span><span class="tag">WebFlux</span><span class="tag">GraphQL</span><span class="tag">React</span><span class="tag">AWS EKS</span><span class="tag">Kafka</span></div>
+      </div>
+    </div>
+
+    <div class="commit"><div class="node"></div>
+      <div class="card">
+        <div class="meta"><span class="hashid">9e1d5a4</span><span>Jan 2020 – Dec 2020</span><span>Phoenix, AZ</span></div>
+        <h3>Java Full Stack Developer <span class="at">@ Nationwide</span></h3>
+        <p class="ctx">Guidewire insurance platform: Home, Auto, Personal Collections, Excess Liability</p>
+        <ul>
+          <li>Developed policy features and integrations connecting Guidewire with Billing Center and Claim Center.</li>
+          <li>Built Spring Boot microservices, Spring MVC REST services and batch jobs for billing payments.</li>
+          <li>Deployed on AWS EC2, Elastic Beanstalk and ECS with Docker.</li>
+        </ul>
+        <div class="tags stack"><span class="tag">Spring Boot</span><span class="tag">Guidewire</span><span class="tag">AWS</span><span class="tag">Docker</span></div>
+      </div>
+    </div>
+
+    <div class="commit"><div class="node"></div>
+      <div class="card">
+        <div class="meta"><span class="hashid">2f8a6c3</span><span>Mar 2018 – Nov 2019</span><span>Phoenix, AZ</span></div>
+        <h3>Java/J2EE Developer <span class="at">@ American Express</span></h3>
+        <p class="ctx">Commercial Payment Gateway for distribution partner enrollment and payments</p>
+        <ul>
+          <li>Extended APIs to onboard <span class="hl">5 distribution partners</span> onto the global corporate payments platform.</li>
+          <li>Built Spring Boot services with Spring Security and OAuth, and React single-page applications.</li>
+          <li>Streamed logs to Splunk via Kafka, and migrated a WebSphere app to OpenShift.</li>
+        </ul>
+        <div class="tags stack"><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">Kafka</span><span class="tag">Splunk</span><span class="tag">OpenShift</span></div>
+      </div>
+    </div>
+
+    <div class="commit"><div class="node"></div>
+      <div class="card">
+        <div class="meta"><span class="hashid">0b7c1e9</span><span>Jul 2017 – Mar 2018</span><span>Rochester, MN</span><span class="badge" style="border-color:var(--muted);color:var(--muted)">initial commit</span></div>
+        <h3>Java Developer <span class="at">@ Mayo Clinic</span></h3>
+        <p class="ctx">Laboratory information management systems: biobanking, QC, molecular diagnostics</p>
+        <ul>
+          <li>Built Spring Boot, Spring Batch and Jersey REST services secured with OAuth2.</li>
+          <li>Optimized data access with SQL/PL-SQL on Oracle and MongoDB.</li>
+        </ul>
+        <div class="tags stack"><span class="tag">Spring Boot</span><span class="tag">Oracle</span><span class="tag">MongoDB</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sh"><h2><span class="hash">#</span> education.md</h2></div>
+    <div class="card edu">
+      <div><h3>M.S., Computer and Information Sciences</h3><div class="ctx" style="margin:0">Kent State University · Kent, OH · GPA 3.7/4.0</div></div>
+      <div class="mono" style="color:var(--muted)">2015 – 2017</div>
+    </div>
+  </section>
+
+  <footer>Built with HTML &amp; CSS · hosted on GitHub Pages · <span id="yr"></span></footer>
+</main>
+
+<script>
+  const btn = document.getElementById('theme');
+  const set = t => { document.documentElement.dataset.theme = t; btn.textContent = t === 'light' ? '☾ dark' : '☀ light'; localStorage.setItem('theme', t); };
+  set(localStorage.getItem('theme') || 'dark');
+  btn.onclick = () => set(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+</script>
+</body>
+</html>
