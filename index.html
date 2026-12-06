@@ -4,338 +4,470 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muninder Reddy Kandi | Senior Software Engineer</title>
-<meta name="description" content="Senior Software Engineer: Java, Spring Boot microservices, Kafka, React, Kubernetes, GitOps. 9+ years.">
+<meta name="description" content="Senior Software Engineer with 9+ years: Java, Spring Boot microservices, Kafka, React, AWS, Kubernetes, GitOps. BNSF Railway, Capital One, American Express.">
+<meta property="og:title" content="Muninder Reddy Kandi | Senior Software Engineer">
+<meta property="og:description" content="9+ years building Java, Spring Boot, Kafka, React and cloud systems for BNSF Railway, Capital One, American Express, Nationwide and Mayo Clinic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0d1117; --panel: #161b22; --panel-2: #1c2230; --border: #30363d;
-    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --green: #3fb950;
-    --orange: #f0883e; --purple: #bc8cff; --yellow: #e3b341; --pink: #ff7b72;
+    --bg: #f7f8fa; --surface: #ffffff; --surface-2: #f1f3f6; --border: #e3e7ed;
+    --text: #141820; --muted: #5b6573; --faint: #8a94a3;
+    --accent: #2f6fed; --accent-soft: #e8f0fe; --green: #12895a; --green-soft: #e3f5ec;
+    --c1: #2f6fed; --c2: #12895a; --c3: #d9480f; --c4: #7048e8; --c5: #c2255c;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06);
   }
-  [data-theme="light"] {
-    --bg: #f6f8fa; --panel: #ffffff; --panel-2: #f3f5f8; --border: #d0d7de;
-    --text: #1f2328; --muted: #57606a; --accent: #0969da; --green: #1a7f37;
-    --orange: #bc4c00; --purple: #8250df; --yellow: #9a6700; --pink: #cf222e;
+  [data-theme="dark"] {
+    --bg: #0d1117; --surface: #161b22; --surface-2: #1c2230; --border: #2a313c;
+    --text: #e6edf3; --muted: #9aa5b4; --faint: #6e7886;
+    --accent: #58a6ff; --accent-soft: #15243b; --green: #3fb950; --green-soft: #13261a;
+    --c1: #58a6ff; --c2: #3fb950; --c3: #f0883e; --c4: #b197fc; --c5: #f783ac;
+    --shadow: none;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font: 15px/1.6 Inter, system-ui, sans-serif; transition: background .2s, color .2s; }
-  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  body { background: var(--bg); color: var(--text); font: 15.5px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 
-  /* top bar */
-  .topbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-  .topbar-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; gap: 4px; padding: 0 20px; height: 48px; overflow-x: auto; }
-  .dots { display: flex; gap: 6px; margin-right: 14px; flex-shrink: 0; }
-  .dots span { width: 11px; height: 11px; border-radius: 50%; }
-  .dots span:nth-child(1){background:#ff5f56}.dots span:nth-child(2){background:#ffbd2e}.dots span:nth-child(3){background:#27c93f}
-  .tab { font: 500 13px "JetBrains Mono", monospace; color: var(--muted); padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
-  .tab:hover { background: var(--panel-2); color: var(--text); text-decoration: none; }
-  .tab .ext { color: var(--orange); }
-  .spacer { flex: 1; }
-  .btn { font: 500 13px "JetBrains Mono", monospace; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); padding: 5px 12px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; align-items: center; gap: 6px; height: 58px; }
+  .logo { font: 600 15px "JetBrains Mono", monospace; color: var(--text); margin-right: auto; white-space: nowrap; }
+  .logo span { color: var(--accent); }
+  .navlink { color: var(--muted); font-size: 14px; font-weight: 500; padding: 6px 10px; border-radius: 8px; }
+  .navlink:hover { color: var(--text); background: var(--surface-2); }
+  .btn { display: inline-flex; align-items: center; gap: 7px; font: 600 14px Inter, sans-serif; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; white-space: nowrap; }
   .btn:hover { border-color: var(--accent); }
-  .btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
-
-  main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 80px; }
-  section { margin-bottom: 56px; scroll-margin-top: 70px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .icon-btn { padding: 8px 10px; }
 
   /* hero */
-  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
-  .prompt { color: var(--green); font-size: 14px; margin-bottom: 10px; }
-  .prompt .cursor { display: inline-block; width: 8px; height: 16px; background: var(--green); vertical-align: middle; animation: blink 1s steps(1) infinite; }
+  .hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 44px; align-items: start; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--green); background: var(--green-soft); padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  h1 { font-size: 50px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; }
+  .title { font-size: 21px; font-weight: 600; color: var(--accent); margin: 10px 0 16px; }
+  .pitch { font-size: 18px; color: var(--muted); max-width: 580px; }
+  .pitch b { color: var(--text); font-weight: 600; }
+  .typed { font-family: "JetBrains Mono", monospace; font-size: 14px; color: var(--faint); margin-top: 18px; min-height: 22px; }
+  .typed .caret { display: inline-block; width: 8px; height: 15px; background: var(--accent); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
-  h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 10px; }
-  .role { font-size: 18px; color: var(--muted); margin-bottom: 18px; }
-  .role b { color: var(--text); font-weight: 600; }
-  .contacts { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; font: 500 13px "JetBrains Mono", monospace; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--panel); color: var(--text); }
-  .chip:hover { border-color: var(--accent); text-decoration: none; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 
-  .code { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-  .code-head { display: flex; justify-content: space-between; padding: 8px 14px; border-bottom: 1px solid var(--border); font: 12px "JetBrains Mono", monospace; color: var(--muted); background: var(--panel-2); }
-  .code pre { padding: 16px 18px; font: 13px/1.75 "JetBrains Mono", monospace; overflow-x: auto; }
-  .k{color:var(--pink)} .s{color:var(--accent)} .p{color:var(--orange)} .n{color:var(--purple)} .c{color:var(--muted);font-style:italic} .f{color:var(--yellow)}
+  /* recruiter card */
+  .glance { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+  .glance-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .glance-head b { font-size: 14px; }
+  .glance-head span { font: 12px "JetBrains Mono", monospace; color: var(--faint); }
+  .glance dl { display: grid; grid-template-columns: auto 1fr; }
+  .glance dt, .glance dd { padding: 11px 18px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .glance dt { color: var(--muted); display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+  .glance dd { font-weight: 600; }
+  .glance dl > :nth-last-child(-n+2) { border-bottom: none; }
 
-  /* stats */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
-  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-  .stat .num { font: 700 26px "JetBrains Mono", monospace; color: var(--green); }
-  .stat .lbl { color: var(--muted); font-size: 13px; }
+  /* companies */
+  .companies { padding: 26px 0 8px; }
+  .label { font: 600 12px "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
+  .co-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .co { flex: 1 1 160px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .co b { display: block; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .co span { font-size: 12.5px; color: var(--muted); }
 
-  /* section headers */
-  .sh { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-  .sh h2 { font: 700 20px "JetBrains Mono", monospace; }
-  .sh h2 .hash { color: var(--accent); }
-  .sh .sub { color: var(--muted); font: 13px "JetBrains Mono", monospace; }
+  section { padding: 56px 0 8px; scroll-margin-top: 64px; }
+  .sec-head { margin-bottom: 24px; }
+  .sec-head .comment { font: 13px "JetBrains Mono", monospace; color: var(--faint); }
+  .sec-head h2 { font-size: 30px; letter-spacing: -0.02em; font-weight: 800; }
 
-  .summary li { list-style: none; position: relative; padding-left: 22px; margin-bottom: 8px; }
-  .summary li::before { content: "▹"; position: absolute; left: 0; color: var(--green); }
+  /* impact */
+  .impact { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .metric { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+  .metric .num { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); line-height: 1.1; }
+  .metric .num.sm { font-size: 27px; padding: 4px 0 3px; }
+  .metric .what { font-weight: 600; margin-top: 6px; font-size: 14.5px; }
+  .metric .where { font-size: 12.5px; color: var(--faint); margin-top: 2px; }
+
+  /* what I do */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .svc { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .svc .ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 19px; background: var(--accent-soft); margin-bottom: 12px; }
+  .svc h3 { font-size: 16.5px; margin-bottom: 4px; }
+  .svc p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font: 500 12px "JetBrains Mono", monospace; padding: 3px 9px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+
+  /* timeline bar */
+  .tl-bar { display: flex; height: 44px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 8px; }
+  .tl-seg { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; padding: 0 6px; cursor: pointer; transition: filter .15s; }
+  .tl-seg:hover { filter: brightness(1.1); }
+  .tl-years { position: relative; height: 18px; font: 12px "JetBrains Mono", monospace; color: var(--faint); margin-bottom: 26px; }
+  .tl-years span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .tl-years span:first-child { transform: none; }
+
+  /* experience */
+  .job { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; margin-bottom: 14px; border-left: 5px solid var(--jc, var(--accent)); scroll-margin-top: 76px; }
+  .job-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .job h3 { font-size: 19px; letter-spacing: -0.01em; }
+  .job h3 .co-name { color: var(--jc, var(--accent)); }
+  .when { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+  .when .now { color: var(--green); font-weight: 700; }
+  .plain { margin: 8px 0 14px; font-size: 15px; padding: 10px 14px; background: var(--surface-2); border-radius: 10px; }
+  .plain b { font-weight: 600; }
+  .job ul { padding-left: 20px; }
+  .job li { margin-bottom: 7px; }
+  .job li::marker { color: var(--jc, var(--accent)); }
+  .win { font-weight: 700; color: var(--green); background: var(--green-soft); padding: 0 5px; border-radius: 4px; white-space: nowrap; }
+  details summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--accent); margin: 6px 0 4px; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] .more, details:not([open]) .less { display: none; }
+  .job .tags { margin-top: 14px; }
 
   /* skills */
-  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-  .skill-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
-  .skill-card h3 { font: 600 13px "JetBrains Mono", monospace; color: var(--purple); margin-bottom: 10px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { font: 12px "JetBrains Mono", monospace; padding: 3px 9px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border); }
+  .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .skill-row { display: grid; grid-template-columns: 170px 1fr; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+  .skill-row:nth-child(odd) { border-right: 1px solid var(--border); }
+  .skill-row h4 { font-size: 13.5px; color: var(--muted); font-weight: 600; padding-top: 2px; }
+  .tag.star { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
 
-  /* experience: git log */
-  .commit { position: relative; padding-left: 34px; margin-bottom: 28px; }
-  .commit::before { content: ""; position: absolute; left: 9px; top: 22px; bottom: -28px; width: 2px; background: var(--border); }
-  .commit:last-child::before { display: none; }
-  .node { position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--green); background: var(--bg); }
-  .commit.head .node { background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent); }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
-  .meta { font: 12px "JetBrains Mono", monospace; color: var(--muted); margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .hashid { color: var(--yellow); }
-  .badge { font: 600 11px "JetBrains Mono", monospace; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--green); color: var(--green); }
-  .card h3 { font-size: 18px; }
-  .card h3 .at { color: var(--muted); font-weight: 500; }
-  .ctx { color: var(--muted); margin: 4px 0 12px; font-size: 14px; }
-  .card ul { padding-left: 18px; }
-  .card li { margin-bottom: 6px; }
-  .card li::marker { color: var(--accent); }
-  .hl { color: var(--green); font-weight: 600; }
-  .stack { margin-top: 12px; }
-  details summary { cursor: pointer; font: 13px "JetBrains Mono", monospace; color: var(--accent); margin-top: 8px; list-style: none; }
-  details summary::-webkit-details-marker { display: none; }
-  details[open] summary .more { display: none; }
-  details:not([open]) summary .less { display: none; }
+  /* education + contact */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; }
+  .box h3 { font-size: 17px; }
+  .box p { color: var(--muted); font-size: 14.5px; }
+  .contact-box { background: linear-gradient(135deg, var(--accent), var(--c4)); color: #fff; border: none; }
+  .contact-box p { color: rgba(255,255,255,.85); }
+  .contact-box .cta .btn { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.35); color: #fff; }
+  .contact-box .cta .btn.primary { background: #fff; color: var(--accent); border-color: #fff; }
 
-  .edu { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  footer { text-align: center; color: var(--faint); font: 12.5px "JetBrains Mono", monospace; padding: 48px 0 36px; }
 
-  footer { text-align: center; color: var(--muted); font: 12px "JetBrains Mono", monospace; padding: 30px 0 10px; border-top: 1px solid var(--border); }
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
 
-  @media (max-width: 820px) {
-    .hero { grid-template-columns: 1fr; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    h1 { font-size: 34px; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .impact { grid-template-columns: repeat(2, 1fr); }
+    .services, .two, .skill-grid { grid-template-columns: 1fr; }
+    .skill-row:nth-child(odd) { border-right: none; }
+    .navlink { display: none; }
+    h1 { font-size: 38px; }
+    .tl-seg { font-size: 0; }
+  }
+  @media (max-width: 520px) {
+    .skill-row { grid-template-columns: 1fr; gap: 6px; }
+    .btn .hide-sm { display: none; }
   }
 
-  /* print = clean, ATS-friendly resume */
+  /* print: one clean, ATS-friendly document */
   @media print {
-    :root, [data-theme="light"] { --bg:#fff; --panel:#fff; --panel-2:#fff; --border:#ccc; --text:#000; --muted:#444; --accent:#000; --green:#000; --purple:#000; }
-    body { font-size: 10.5pt; }
-    .topbar, .code, .stats, .prompt, footer, details summary { display: none !important; }
+    :root, [data-theme="dark"] { --bg:#fff; --surface:#fff; --surface-2:#fff; --border:#ddd; --text:#000; --muted:#333; --faint:#555; --accent:#000; --green:#000; --green-soft:#fff; --accent-soft:#fff; --shadow:none; }
+    body { font-size: 10pt; }
+    nav, .typed, .cta, .status, .companies, .impact, .services, .tl-bar, .tl-years, .sec-head .comment, details summary, footer, .contact-box, .svc .ico { display: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
     details > *:not(summary) { display: block !important; }
-    main { padding: 0; }
-    section { margin-bottom: 14px; }
-    .hero { display: block; }
+    .wrap { padding: 0; max-width: none; }
+    .hero { display: block; padding: 0 0 8px; }
     h1 { font-size: 22pt; }
-    .card, .skill-card { border: none; padding: 0; }
-    .commit { padding-left: 0; margin-bottom: 12px; break-inside: avoid-page; }
-    .commit::before, .node { display: none; }
-    .skills { display: block; }
-    .skill-card { margin-bottom: 4px; }
-    .skill-card h3 { display: inline; }
-    .tags { display: inline; }
-    .tag { border: none; padding: 0; background: none; }
+    .title { margin: 2px 0 6px; font-size: 13pt; }
+    .pitch { font-size: 10.5pt; max-width: none; }
+    .glance { border: none; margin-top: 8px; }
+    .glance-head { display: none; }
+    .glance dl { grid-template-columns: repeat(4, auto 1fr); }
+    .glance dt, .glance dd { border: none; padding: 1px 6px 1px 0; font-size: 9.5pt; }
+    section { padding: 10px 0 0; }
+    .sec-head { margin-bottom: 6px; border-bottom: 1px solid #000; }
+    .sec-head h2 { font-size: 13pt; }
+    .job { border: none; padding: 0; margin-bottom: 10px; break-inside: avoid-page; }
+    .plain { padding: 0; margin: 2px 0 4px; font-style: italic; }
+    .win { padding: 0; }
+    .skill-grid { border: none; display: block; }
+    .skill-row { display: block; border: none !important; padding: 1px 0; }
+    .skill-row h4 { display: inline; color: #000; }
+    .skill-row h4::after { content: ": "; }
+    .skill-row .tags, .job .tags { display: inline; }
+    .job .tags { display: none; }
+    .tag { border: none; padding: 0; background: none !important; font: inherit; color: #000 !important; }
     .tag:not(:last-child)::after { content: ","; }
-    .chip { border: none; padding: 0 8px 0 0; }
+    .two { display: block; }
+    .box { border: none; padding: 0; }
   }
 </style>
 </head>
 <body>
 
-<nav class="topbar">
-  <div class="topbar-inner">
-    <div class="dots"><span></span><span></span><span></span></div>
-    <a class="tab" href="#about">about<span class="ext">.java</span></a>
-    <a class="tab" href="#skills">skills<span class="ext">.yaml</span></a>
-    <a class="tab" href="#experience">git log</a>
-    <a class="tab" href="#education">education<span class="ext">.md</span></a>
-    <div class="spacer"></div>
-    <button class="btn" id="theme" title="Toggle theme">☀ light</button>
-    <button class="btn primary" onclick="window.print()" title="Save as PDF">↓ PDF</button>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">muninder<span>.dev</span></a>
+    <a class="navlink" href="#impact">Impact</a>
+    <a class="navlink" href="#experience">Experience</a>
+    <a class="navlink" href="#skills">Skills</a>
+    <a class="navlink" href="#contact">Contact</a>
+    <button class="btn icon-btn" id="theme" title="Switch light/dark mode" aria-label="Switch light or dark mode">◐</button>
+    <button class="btn primary" onclick="window.print()" title="Download a PDF copy">↓ <span class="hide-sm">Resume </span>PDF</button>
   </div>
 </nav>
 
-<main>
+<main class="wrap" id="top">
+
   <!-- HERO -->
-  <section id="about">
-    <div class="hero">
-      <div>
-        <div class="prompt mono">~/resume $ whoami <span class="cursor"></span></div>
-        <h1>Muninder Reddy Kandi</h1>
-        <p class="role"><b>Senior Software Engineer</b> · Java Full Stack · Spring Boot Microservices · Cloud &amp; GitOps</p>
-        <div class="contacts">
-          <a class="chip" href="mailto:muninder.reddy.k@gmail.com">✉ muninder.reddy.k@gmail.com</a>
-          <a class="chip" href="https://www.linkedin.com/in/muninder-kandi/" target="_blank" rel="noopener">in linkedin.com/in/muninder-kandi</a>
-          <span class="chip">📍 Texas, USA</span>
-        </div>
-      </div>
-      <div class="code">
-        <div class="code-head"><span>Engineer.java</span><span>Java 21</span></div>
-<pre><span class="k">public record</span> <span class="n">Engineer</span>(
-  <span class="p">name</span>    = <span class="s">"Muninder Reddy Kandi"</span>,
-  <span class="p">role</span>    = <span class="s">"Senior Software Engineer"</span>,
-  <span class="p">years</span>   = <span class="f">9</span>+,
-  <span class="p">core</span>    = <span class="k">List</span>.<span class="f">of</span>(<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>,
-                    <span class="s">"Kafka"</span>, <span class="s">"React"</span>),
-  <span class="p">ships</span>   = <span class="s">"K8s · OpenShift · Argo CD"</span>,
-  <span class="p">domains</span> = <span class="s">"Rail · Fintech · Insurance · Health"</span>
-) {}  <span class="c">// open to new opportunities</span></pre>
+  <header class="hero">
+    <div class="reveal">
+      <div class="status"><span class="pulse"></span> Open to new opportunities</div>
+      <h1>Muninder Reddy Kandi</h1>
+      <div class="title">Senior Software Engineer · Java Full Stack</div>
+      <p class="pitch">I build the <b>secure, high-volume software</b> behind banking, railroad, insurance and healthcare operations, from <b>backend APIs</b> to <b>web apps</b> to <b>cloud deployments</b>. <b>9+ years</b> at companies like <b>Capital One, American Express and BNSF Railway</b>.</p>
+      <div class="typed" aria-hidden="true"><span id="typed"></span><span class="caret"></span></div>
+      <div class="cta">
+        <a class="btn primary" href="mailto:muninder.reddy.k@gmail.com">✉ Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/muninder-kandi/" target="_blank" rel="noopener">in LinkedIn</a>
+        <button class="btn" onclick="window.print()">↓ Download PDF</button>
       </div>
     </div>
 
-    <div class="stats">
-      <div class="stat"><div class="num">9+</div><div class="lbl">years building enterprise systems</div></div>
-      <div class="stat"><div class="num">9</div><div class="lbl">apps migrated WebSphere → OpenShift</div></div>
-      <div class="stat"><div class="num">90%</div><div class="lbl">test coverage with AI-assisted testing</div></div>
-      <div class="stat"><div class="num">1d→20m</div><div class="lbl">regression time cut at Capital One</div></div>
+    <aside class="glance reveal" aria-label="Quick summary for recruiters">
+      <div class="glance-head"><b>⚡ Recruiter quick view</b><span>30-second read</span></div>
+      <dl>
+        <dt>💼 Role</dt><dd>Senior Software Engineer</dd>
+        <dt>📅 Experience</dt><dd>9+ years</dd>
+        <dt>🏢 Current</dt><dd>BNSF Railway (since Apr 2026)</dd>
+        <dt>🧰 Core stack</dt><dd>Java · Spring Boot · Kafka · React · AWS</dd>
+        <dt>🚀 DevOps</dt><dd>Kubernetes · OpenShift · Argo CD</dd>
+        <dt>🏭 Industries</dt><dd>Rail · Banking · Payments · Insurance · Healthcare</dd>
+        <dt>🎓 Education</dt><dd>M.S. Computer Science, Kent State</dd>
+        <dt>📍 Location</dt><dd>Texas, USA</dd>
+      </dl>
+    </aside>
+  </header>
+
+  <!-- COMPANIES -->
+  <div class="companies reveal">
+    <div class="label">Where I've delivered</div>
+    <div class="co-row">
+      <a class="co" href="#job-bnsf"><b>BNSF Railway</b><span>Rail · 2026–now</span></a>
+      <a class="co" href="#job-capone"><b>Capital One</b><span>Banking · 5+ yrs</span></a>
+      <a class="co" href="#job-amex"><b>American Express</b><span>Payments</span></a>
+      <a class="co" href="#job-nationwide"><b>Nationwide</b><span>Insurance</span></a>
+      <a class="co" href="#job-mayo"><b>Mayo Clinic</b><span>Healthcare</span></a>
+    </div>
+  </div>
+
+  <!-- IMPACT -->
+  <section id="impact">
+    <div class="sec-head reveal"><div class="comment">// results, not just responsibilities</div><h2>Impact at a glance</h2></div>
+    <div class="impact">
+      <div class="metric reveal"><div class="num" data-count="30" data-suffix="%">30%</div><div class="what">less effort to modernize legacy apps</div><div class="where">BNSF · custom AI (Copilot) skills</div></div>
+      <div class="metric reveal"><div class="num sm">1 day → 20 min</div><div class="what">regression testing time</div><div class="where">Capital One · test automation</div></div>
+      <div class="metric reveal"><div class="num" data-count="25" data-suffix="%">25%</div><div class="what">faster high-volume API calls</div><div class="where">Capital One · reactive services</div></div>
+      <div class="metric reveal"><div class="num" data-count="90" data-suffix="%">90%</div><div class="what">automated test coverage</div><div class="where">BNSF · AI-assisted testing</div></div>
+      <div class="metric reveal"><div class="num" data-count="9">9</div><div class="what">apps moved to the cloud platform</div><div class="where">BNSF · WebSphere → OpenShift</div></div>
+      <div class="metric reveal"><div class="num" data-count="5">5</div><div class="what">payment partners onboarded</div><div class="where">American Express · partner APIs</div></div>
+      <div class="metric reveal"><div class="num" data-count="4">4</div><div class="what">engineers mentored</div><div class="where">BNSF · team lead</div></div>
+      <div class="metric reveal"><div class="num">1000s</div><div class="what">loan transactions handled daily</div><div class="where">Capital One · Auto Finance</div></div>
     </div>
   </section>
 
-  <!-- SUMMARY -->
-  <section>
-    <div class="sh"><h2><span class="hash">#</span> README</h2><span class="sub">professional summary</span></div>
-    <ul class="summary">
-      <li>Senior Software Engineer with <b>9+ years</b> building enterprise Java and Spring Boot applications for rail, financial services, insurance and healthcare: <b>BNSF Railway, Capital One, American Express, Nationwide, Mayo Clinic</b>.</li>
-      <li>Builds Spring Boot microservices and REST/GraphQL APIs, including reactive, non-blocking services with <b>Spring WebFlux</b> and <b>Project Reactor</b> for high-volume financial transactions.</li>
-      <li>Develops <b>Kafka</b>-based event-driven systems with AWS SQS for asynchronous, ordered processing across distributed services.</li>
-      <li>Delivers full-stack features with <b>React, Redux, Angular and TypeScript</b>, including micro-frontends for customer onboarding and agent portals.</li>
-      <li>Ships containers on <b>Docker, Kubernetes (EKS) and OpenShift</b> through CI/CD and GitOps pipelines in Jenkins, GitHub Actions and <b>Argo CD</b>.</li>
-      <li>Modernizes legacy Java (WebSphere → Open Liberty on OpenShift) and builds <b>custom GitHub Copilot skills</b> that automate migration and ServiceNow change reviews.</li>
-    </ul>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="sh"><h2><span class="hash">#</span> skills.yaml</h2><span class="sub">tech stack</span></div>
-    <div class="skills">
-      <div class="skill-card"><h3>languages:</h3><div class="tags"><span class="tag">Java 8/17/21</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PL/SQL</span></div></div>
-      <div class="skill-card"><h3>backend:</h3><div class="tags"><span class="tag">Spring Boot</span><span class="tag">Spring WebFlux</span><span class="tag">Project Reactor</span><span class="tag">Spring Security</span><span class="tag">Spring Data</span><span class="tag">Spring Batch</span><span class="tag">Hibernate</span><span class="tag">Node.js</span></div></div>
-      <div class="skill-card"><h3>frontend:</h3><div class="tags"><span class="tag">React</span><span class="tag">Redux</span><span class="tag">Angular</span><span class="tag">React Router</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap</span></div></div>
-      <div class="skill-card"><h3>apis_and_messaging:</h3><div class="tags"><span class="tag">REST</span><span class="tag">GraphQL</span><span class="tag">WebClient</span><span class="tag">API Gateway</span><span class="tag">Micro-frontends</span><span class="tag">Apache Kafka</span><span class="tag">AWS SQS</span></div></div>
-      <div class="skill-card"><h3>cloud:</h3><div class="tags"><span class="tag">AWS EKS</span><span class="tag">ECS</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">CloudWatch</span><span class="tag">Secrets Manager</span><span class="tag">VPC</span><span class="tag">Elastic Beanstalk</span></div></div>
-      <div class="skill-card"><h3>containers:</h3><div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Red Hat OpenShift</span><span class="tag">Open Liberty</span><span class="tag">WebSphere</span><span class="tag">JBoss</span></div></div>
-      <div class="skill-card"><h3>ci_cd_gitops:</h3><div class="tags"><span class="tag">Argo CD</span><span class="tag">GitHub Actions</span><span class="tag">Jenkins</span><span class="tag">XL Release</span><span class="tag">Maven</span><span class="tag">Gradle</span><span class="tag">Git</span></div></div>
-      <div class="skill-card"><h3>databases:</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Oracle</span><span class="tag">DB2</span><span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">MongoDB</span><span class="tag">Cassandra</span></div></div>
-      <div class="skill-card"><h3>testing:</h3><div class="tags"><span class="tag">JUnit</span><span class="tag">Mockito</span><span class="tag">Spring Boot Test</span><span class="tag">Karate</span><span class="tag">Playwright</span><span class="tag">Cucumber</span><span class="tag">JMeter</span><span class="tag">K6</span></div></div>
-      <div class="skill-card"><h3>security_observability:</h3><div class="tags"><span class="tag">OAuth2</span><span class="tag">JWT</span><span class="tag">Checkmarx</span><span class="tag">Vault</span><span class="tag">Splunk</span><span class="tag">CloudWatch</span></div></div>
-      <div class="skill-card"><h3>ai_assisted_dev:</h3><div class="tags"><span class="tag">GitHub Copilot (Ask · Plan · Agent)</span><span class="tag">Custom Copilot skills</span></div></div>
-      <div class="skill-card"><h3>tools:</h3><div class="tags"><span class="tag">Agile/Scrum</span><span class="tag">JIRA</span><span class="tag">ServiceNow</span><span class="tag">Postman</span><span class="tag">IntelliJ</span><span class="tag">VS Code</span></div></div>
+  <!-- WHAT I DO -->
+  <section id="what">
+    <div class="sec-head reveal"><div class="comment">// what you can hire me for</div><h2>What I do</h2></div>
+    <div class="services">
+      <div class="svc reveal"><div class="ico">⚙️</div><h3>Backend & APIs</h3><p>Fast, secure services and APIs that power customer apps and internal tools.</p><div class="tags"><span class="tag">Java 17/21</span><span class="tag">Spring Boot</span><span class="tag">WebFlux</span><span class="tag">REST</span><span class="tag">GraphQL</span></div></div>
+      <div class="svc reveal"><div class="ico">🔀</div><h3>Event-driven systems</h3><p>Systems where services talk through messages, so they scale and recover from failures.</p><div class="tags"><span class="tag">Apache Kafka</span><span class="tag">AWS SQS</span><span class="tag">Microservices</span></div></div>
+      <div class="svc reveal"><div class="ico">🖥️</div><h3>Web front ends</h3><p>Customer onboarding screens and agent portals built as modern web apps.</p><div class="tags"><span class="tag">React</span><span class="tag">Redux</span><span class="tag">Angular</span><span class="tag">TypeScript</span></div></div>
+      <div class="svc reveal"><div class="ico">☁️</div><h3>Cloud & DevOps</h3><p>Packaging apps in containers and shipping them with automated pipelines.</p><div class="tags"><span class="tag">AWS</span><span class="tag">Kubernetes</span><span class="tag">OpenShift</span><span class="tag">Argo CD</span><span class="tag">GitHub Actions</span></div></div>
+      <div class="svc reveal"><div class="ico">🏛️</div><h3>Legacy modernization</h3><p>Moving older Java applications onto modern cloud platforms without breaking the business.</p><div class="tags"><span class="tag">WebSphere</span><span class="tag">Open Liberty</span><span class="tag">OpenShift</span></div></div>
+      <div class="svc reveal"><div class="ico">🤖</div><h3>AI-assisted engineering</h3><p>Building custom GitHub Copilot skills that automate migrations and change reviews for whole teams.</p><div class="tags"><span class="tag">GitHub Copilot</span><span class="tag">Agent mode</span><span class="tag">ServiceNow</span></div></div>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
   <section id="experience">
-    <div class="sh"><h2><span class="hash">#</span> git log --career</h2><span class="sub">professional experience</span></div>
+    <div class="sec-head reveal"><div class="comment">// git log --since=2017</div><h2>Experience</h2></div>
 
-    <div class="commit head"><div class="node"></div>
-      <div class="card">
-        <div class="meta"><span class="hashid">a7f3e21</span><span>Apr 2026 – Present</span><span>Fort Worth, TX</span><span class="badge">HEAD → current</span></div>
-        <h3>Senior Software Engineer <span class="at">@ BNSF Railway</span></h3>
-        <p class="ctx">Distributed Java systems for core railroad operations · mentor a team of 4 engineers</p>
+    <div class="tl-bar reveal" id="tlbar" aria-hidden="true"></div>
+    <div class="tl-years reveal" id="tlyears" aria-hidden="true"></div>
+
+    <article class="job reveal" id="job-bnsf" style="--jc: var(--c1)">
+      <div class="job-top"><h3>Senior Software Engineer · <span class="co-name">BNSF Railway</span></h3><div class="when"><span class="now">● Current</span> · Apr 2026 – Present · Fort Worth, TX</div></div>
+      <p class="plain">💬 <b>In short:</b> modernizing the software behind one of the largest U.S. freight railroads, and leading a team of 4 engineers in AI-assisted development.</p>
+      <ul>
+        <li>Moved <span class="win">9 Java applications</span> from IBM WebSphere to Open Liberty on Red Hat OpenShift, making them cloud-ready.</li>
+        <li>Built reusable GitHub Copilot skills and migration workflows used across teams, <span class="win">cutting modernization effort 30%</span>.</li>
+        <li>Built Copilot skills connected to ServiceNow that review Change Requests and automate change validation.</li>
+        <li>Engineer Kafka producers and consumers for event-driven workflows that keep messages in order.</li>
+        <li>Reached <span class="win">90% test coverage</span> with JUnit, Mockito and Spring Boot Test using AI-assisted testing.</li>
+      </ul>
+      <details>
+        <summary><span class="more">+ More details</span><span class="less">− Fewer details</span></summary>
         <ul>
-          <li>Migrated <span class="hl">9 Java applications</span> from IBM WebSphere to Open Liberty on Red Hat OpenShift for cloud-native deployment.</li>
-          <li>Built reusable <b>GitHub Copilot skills</b> and migration workflows that standardize modernization across teams, <span class="hl">cutting effort by 30%</span>.</li>
-          <li>Built Copilot skills integrated with <b>ServiceNow</b> that inspect Change Requests and automate change validation in engineering reviews.</li>
-          <li>Engineer Kafka producers and consumers for event-driven workflows that coordinate sequential steps and preserve message ordering.</li>
-          <li>Reached <span class="hl">90% test coverage</span> with JUnit, Mockito and Spring Boot Test, using AI-assisted testing.</li>
+          <li>Develop and maintain Spring Boot microservices, REST APIs and integration services from requirements through production support.</li>
+          <li>Containerize and deploy with Docker, Kubernetes and OpenShift; run CI/CD and GitOps with Jenkins, GitHub Actions, Argo CD, Gradle and Maven.</li>
+          <li>Review Checkmarx security findings with AppSec, separate false positives from real issues, and plan safe fixes.</li>
+          <li>Build full-stack features with React, Angular and TypeScript.</li>
+          <li>Coordinate releases with infrastructure, cybersecurity, risk and routing teams.</li>
         </ul>
-        <details>
-          <summary><span class="more">+ show more</span><span class="less">− show less</span></summary>
-          <ul>
-            <li>Develop and maintain Spring Boot microservices, REST APIs and integration services, from requirements through production support.</li>
-            <li>Containerize and deploy with Docker, Kubernetes and OpenShift; support CI/CD and GitOps with Jenkins, GitHub Actions, Argo CD, Gradle and Maven.</li>
-            <li>Analyze Checkmarx findings with AppSec, separating false positives from real vulnerabilities and planning safe remediation.</li>
-            <li>Build full-stack features with React, Angular and TypeScript connected to backend APIs.</li>
-            <li>Coordinate releases with infrastructure, cybersecurity, risk and routing teams, including credential provisioning across environments.</li>
-          </ul>
-        </details>
-        <div class="tags stack"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">OpenShift</span><span class="tag">Argo CD</span><span class="tag">GitHub Copilot</span></div>
-      </div>
+      </details>
+      <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">OpenShift</span><span class="tag">Argo CD</span><span class="tag">GitHub Copilot</span></div>
+    </article>
+
+    <article class="job reveal" id="job-capone" style="--jc: var(--c2)">
+      <div class="job-top"><h3>Software Engineer · <span class="co-name">Capital One</span></h3><div class="when">Jan 2021 – Mar 2026 · Plano, TX</div></div>
+      <p class="plain">💬 <b>In short:</b> built the systems customers use to apply for and manage auto loans, and the portals agents use to help them.</p>
+      <ul>
+        <li>Built Java 17 and Spring Boot microservices for Auto Finance handling <span class="win">thousands of transactions a day</span>.</li>
+        <li>Built reactive services with Spring WebFlux and WebClient, <span class="win">cutting latency 25%</span> on high-volume calls.</li>
+        <li>Automated testing with JUnit, Karate, Playwright and Cucumber, <span class="win">reducing regression from 1 day to 20 minutes</span>.</li>
+        <li>Used Kafka and AWS SQS events to decouple services, improving throughput and fault tolerance.</li>
+        <li>Built React, Redux and TypeScript micro-frontends for onboarding and agent portals.</li>
+      </ul>
+      <details>
+        <summary><span class="more">+ More details</span><span class="less">− Fewer details</span></summary>
+        <ul>
+          <li>Built GraphQL, REST and Node.js services, including account search across multiple customer identifiers.</li>
+          <li>Deployed on Docker and Kubernetes (AWS EKS) with autoscaling matched to transaction volume.</li>
+          <li>Secured APIs with API Gateway, OAuth2, JWT and API keys; added rate limiting, throttling and failover.</li>
+          <li>Set up CloudWatch monitoring and centralized logging; wrote Python scripts for data and reporting.</li>
+        </ul>
+      </details>
+      <div class="tags"><span class="tag">Java 17</span><span class="tag">WebFlux</span><span class="tag">GraphQL</span><span class="tag">React</span><span class="tag">AWS EKS</span><span class="tag">Kafka</span></div>
+    </article>
+
+    <article class="job reveal" id="job-nationwide" style="--jc: var(--c3)">
+      <div class="job-top"><h3>Java Full Stack Developer · <span class="co-name">Nationwide</span></h3><div class="when">Jan 2020 – Dec 2020 · Phoenix, AZ</div></div>
+      <p class="plain">💬 <b>In short:</b> built home and auto insurance policy and billing features on the Guidewire platform.</p>
+      <ul>
+        <li>Developed policy features and integrations between Guidewire, Billing Center and Claim Center.</li>
+        <li>Built Spring Boot microservices, REST services and batch jobs for billing payments.</li>
+        <li>Deployed on AWS (EC2, Elastic Beanstalk, ECS) with Docker.</li>
+      </ul>
+      <div class="tags"><span class="tag">Spring Boot</span><span class="tag">Guidewire</span><span class="tag">AWS</span><span class="tag">Docker</span></div>
+    </article>
+
+    <article class="job reveal" id="job-amex" style="--jc: var(--c4)">
+      <div class="job-top"><h3>Java/J2EE Developer · <span class="co-name">American Express</span></h3><div class="when">Mar 2018 – Nov 2019 · Phoenix, AZ</div></div>
+      <p class="plain">💬 <b>In short:</b> connected business partners to Amex's global corporate payments platform.</p>
+      <ul>
+        <li>Extended APIs to onboard <span class="win">5 distribution partners</span> onto the corporate payments platform.</li>
+        <li>Built secure Spring Boot services with OAuth, and React single-page applications.</li>
+        <li>Streamed logs to Splunk through Kafka, and moved a WebSphere app to OpenShift.</li>
+      </ul>
+      <div class="tags"><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">Kafka</span><span class="tag">Splunk</span><span class="tag">OpenShift</span></div>
+    </article>
+
+    <article class="job reveal" id="job-mayo" style="--jc: var(--c5)">
+      <div class="job-top"><h3>Java Developer · <span class="co-name">Mayo Clinic</span></h3><div class="when">Jul 2017 – Mar 2018 · Rochester, MN</div></div>
+      <p class="plain">💬 <b>In short:</b> built lab software for biobanking, quality control and molecular diagnostics.</p>
+      <ul>
+        <li>Built Spring Boot, Spring Batch and Jersey REST services secured with OAuth2.</li>
+        <li>Tuned data access with SQL and PL/SQL on Oracle, and MongoDB.</li>
+      </ul>
+      <div class="tags"><span class="tag">Spring Boot</span><span class="tag">Oracle</span><span class="tag">MongoDB</span></div>
+    </article>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head reveal"><div class="comment">// highlighted = strongest</div><h2>Skills</h2></div>
+    <div class="skill-grid reveal">
+      <div class="skill-row"><h4>Languages</h4><div class="tags"><span class="tag star">Java 8/17/21</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PL/SQL</span></div></div>
+      <div class="skill-row"><h4>Backend</h4><div class="tags"><span class="tag star">Spring Boot</span><span class="tag star">Spring WebFlux</span><span class="tag">Project Reactor</span><span class="tag">Spring Security</span><span class="tag">Spring Data</span><span class="tag">Spring Batch</span><span class="tag">Hibernate</span><span class="tag">Node.js</span></div></div>
+      <div class="skill-row"><h4>Frontend</h4><div class="tags"><span class="tag star">React</span><span class="tag">Redux</span><span class="tag">Angular</span><span class="tag">React Router</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap</span></div></div>
+      <div class="skill-row"><h4>APIs & messaging</h4><div class="tags"><span class="tag star">REST</span><span class="tag star">GraphQL</span><span class="tag star">Apache Kafka</span><span class="tag">AWS SQS</span><span class="tag">WebClient</span><span class="tag">API Gateway</span><span class="tag">Micro-frontends</span></div></div>
+      <div class="skill-row"><h4>Cloud (AWS)</h4><div class="tags"><span class="tag star">EKS</span><span class="tag">ECS</span><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">IAM</span><span class="tag">CloudWatch</span><span class="tag">Secrets Manager</span><span class="tag">VPC</span><span class="tag">Elastic Beanstalk</span></div></div>
+      <div class="skill-row"><h4>Containers</h4><div class="tags"><span class="tag star">Docker</span><span class="tag star">Kubernetes</span><span class="tag star">OpenShift</span><span class="tag">Open Liberty</span><span class="tag">WebSphere</span><span class="tag">JBoss</span></div></div>
+      <div class="skill-row"><h4>CI/CD & GitOps</h4><div class="tags"><span class="tag star">Argo CD</span><span class="tag star">GitHub Actions</span><span class="tag">Jenkins</span><span class="tag">XL Release</span><span class="tag">Maven</span><span class="tag">Gradle</span><span class="tag">Git</span></div></div>
+      <div class="skill-row"><h4>Databases</h4><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Oracle</span><span class="tag">DB2</span><span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">MongoDB</span><span class="tag">Cassandra</span></div></div>
+      <div class="skill-row"><h4>Testing</h4><div class="tags"><span class="tag star">JUnit</span><span class="tag">Mockito</span><span class="tag">Spring Boot Test</span><span class="tag">Karate</span><span class="tag">Playwright</span><span class="tag">Cucumber</span><span class="tag">JMeter</span><span class="tag">K6</span></div></div>
+      <div class="skill-row"><h4>Security & monitoring</h4><div class="tags"><span class="tag">OAuth2</span><span class="tag">JWT</span><span class="tag">Checkmarx</span><span class="tag">Vault</span><span class="tag">Splunk</span><span class="tag">CloudWatch</span></div></div>
+      <div class="skill-row"><h4>AI tools</h4><div class="tags"><span class="tag star">GitHub Copilot (Ask · Plan · Agent)</span><span class="tag">Custom Copilot skills</span></div></div>
+      <div class="skill-row"><h4>Ways of working</h4><div class="tags"><span class="tag">Agile/Scrum</span><span class="tag">JIRA</span><span class="tag">ServiceNow</span><span class="tag">Postman</span><span class="tag">IntelliJ</span><span class="tag">VS Code</span></div></div>
     </div>
+  </section>
 
-    <div class="commit"><div class="node"></div>
-      <div class="card">
-        <div class="meta"><span class="hashid">4c2b9d0</span><span>Jan 2021 – Mar 2026</span><span>Plano, TX</span></div>
-        <h3>Software Engineer <span class="at">@ Capital One</span></h3>
-        <p class="ctx">Auto Finance onboarding, loan enrollment, servicing and internal agent portals</p>
-        <ul>
-          <li>Built Java 17 / Spring Boot microservices for Auto Finance handling <span class="hl">thousands of transactions per day</span>.</li>
-          <li>Built reactive services with <b>Spring WebFlux</b> and WebClient, <span class="hl">reducing latency 25%</span> on high-volume external calls.</li>
-          <li>Automated testing with JUnit, Karate, Playwright and Cucumber, <span class="hl">cutting regression from 1 day to 20 minutes</span>.</li>
-          <li>Implemented domain events with Kafka and AWS SQS to decouple services, improving throughput and fault tolerance.</li>
-          <li>Built React/Redux/TypeScript micro-frontends for onboarding and agent portals.</li>
-        </ul>
-        <details>
-          <summary><span class="more">+ show more</span><span class="less">− show less</span></summary>
-          <ul>
-            <li>Developed GraphQL, REST and Node.js services, including search orchestration across multiple customer identifiers.</li>
-            <li>Deployed on Docker and Kubernetes (EKS) with HPA and AWS autoscaling to match transaction volume.</li>
-            <li>Secured APIs through API Gateway with OAuth2, JWT and API keys; added rate limiting, throttling and failover.</li>
-            <li>Implemented observability with CloudWatch and centralized logging.</li>
-            <li>Built Python scripts for data extraction, reporting and troubleshooting.</li>
-          </ul>
-        </details>
-        <div class="tags stack"><span class="tag">Java 17</span><span class="tag">WebFlux</span><span class="tag">GraphQL</span><span class="tag">React</span><span class="tag">AWS EKS</span><span class="tag">Kafka</span></div>
+  <!-- EDUCATION + CONTACT -->
+  <section id="contact">
+    <div class="two">
+      <div class="box reveal">
+        <div class="label">Education</div>
+        <h3>M.S., Computer and Information Sciences</h3>
+        <p>Kent State University · Kent, OH · 2015 – 2017 · GPA 3.7/4.0</p>
       </div>
-    </div>
-
-    <div class="commit"><div class="node"></div>
-      <div class="card">
-        <div class="meta"><span class="hashid">9e1d5a4</span><span>Jan 2020 – Dec 2020</span><span>Phoenix, AZ</span></div>
-        <h3>Java Full Stack Developer <span class="at">@ Nationwide</span></h3>
-        <p class="ctx">Guidewire insurance platform: Home, Auto, Personal Collections, Excess Liability</p>
-        <ul>
-          <li>Developed policy features and integrations connecting Guidewire with Billing Center and Claim Center.</li>
-          <li>Built Spring Boot microservices, Spring MVC REST services and batch jobs for billing payments.</li>
-          <li>Deployed on AWS EC2, Elastic Beanstalk and ECS with Docker.</li>
-        </ul>
-        <div class="tags stack"><span class="tag">Spring Boot</span><span class="tag">Guidewire</span><span class="tag">AWS</span><span class="tag">Docker</span></div>
-      </div>
-    </div>
-
-    <div class="commit"><div class="node"></div>
-      <div class="card">
-        <div class="meta"><span class="hashid">2f8a6c3</span><span>Mar 2018 – Nov 2019</span><span>Phoenix, AZ</span></div>
-        <h3>Java/J2EE Developer <span class="at">@ American Express</span></h3>
-        <p class="ctx">Commercial Payment Gateway for distribution partner enrollment and payments</p>
-        <ul>
-          <li>Extended APIs to onboard <span class="hl">5 distribution partners</span> onto the global corporate payments platform.</li>
-          <li>Built Spring Boot services with Spring Security and OAuth, and React single-page applications.</li>
-          <li>Streamed logs to Splunk via Kafka, and migrated a WebSphere app to OpenShift.</li>
-        </ul>
-        <div class="tags stack"><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">Kafka</span><span class="tag">Splunk</span><span class="tag">OpenShift</span></div>
-      </div>
-    </div>
-
-    <div class="commit"><div class="node"></div>
-      <div class="card">
-        <div class="meta"><span class="hashid">0b7c1e9</span><span>Jul 2017 – Mar 2018</span><span>Rochester, MN</span><span class="badge" style="border-color:var(--muted);color:var(--muted)">initial commit</span></div>
-        <h3>Java Developer <span class="at">@ Mayo Clinic</span></h3>
-        <p class="ctx">Laboratory information management systems: biobanking, QC, molecular diagnostics</p>
-        <ul>
-          <li>Built Spring Boot, Spring Batch and Jersey REST services secured with OAuth2.</li>
-          <li>Optimized data access with SQL/PL-SQL on Oracle and MongoDB.</li>
-        </ul>
-        <div class="tags stack"><span class="tag">Spring Boot</span><span class="tag">Oracle</span><span class="tag">MongoDB</span></div>
+      <div class="box contact-box reveal">
+        <div class="label" style="color:rgba(255,255,255,.75)">Let's talk</div>
+        <h3>Hiring for Java, Spring Boot or cloud roles?</h3>
+        <p>Happy to share more details or set up a quick call.</p>
+        <div class="cta" style="margin-top:14px">
+          <a class="btn primary" href="mailto:muninder.reddy.k@gmail.com">✉ muninder.reddy.k@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/muninder-kandi/" target="_blank" rel="noopener">in LinkedIn</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="sh"><h2><span class="hash">#</span> education.md</h2></div>
-    <div class="card edu">
-      <div><h3>M.S., Computer and Information Sciences</h3><div class="ctx" style="margin:0">Kent State University · Kent, OH · GPA 3.7/4.0</div></div>
-      <div class="mono" style="color:var(--muted)">2015 – 2017</div>
-    </div>
-  </section>
-
-  <footer>Built with HTML &amp; CSS · hosted on GitHub Pages · <span id="yr"></span></footer>
+  <footer>&lt;/&gt; hand-built with HTML &amp; CSS · hosted on GitHub Pages</footer>
 </main>
 
 <script>
-  const btn = document.getElementById('theme');
-  const set = t => { document.documentElement.dataset.theme = t; btn.textContent = t === 'light' ? '☾ dark' : '☀ light'; localStorage.setItem('theme', t); };
-  set(localStorage.getItem('theme') || 'dark');
-  btn.onclick = () => set(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
-  document.getElementById('yr').textContent = new Date().getFullYear();
+  // theme (light by default, remembers choice)
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme2');
+  if (saved) root.dataset.theme = saved;
+  document.getElementById('theme').onclick = () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = t; localStorage.setItem('theme2', t);
+  };
+
+  // typing line
+  const lines = ['> Java · Spring Boot · Kafka · React', '> AWS · Kubernetes · OpenShift · Argo CD', '> 9+ years · rail · banking · payments · healthcare'];
+  const el = document.getElementById('typed');
+  let li = 0, ci = 0, del = false;
+  (function tick() {
+    const s = lines[li];
+    el.textContent = s.slice(0, ci);
+    if (!del && ci < s.length) ci++;
+    else if (!del) { del = true; return setTimeout(tick, 1800); }
+    else if (ci > 0) ci--;
+    else { del = false; li = (li + 1) % lines.length; }
+    setTimeout(tick, del ? 22 : 45);
+  })();
+
+  // career timeline bar (widths from real dates)
+  const jobs = [
+    ['Mayo Clinic', '2017-07', '2018-03', 'c5', 'job-mayo'],
+    ['Amex', '2018-03', '2019-11', 'c4', 'job-amex'],
+    ['Nationwide', '2020-01', '2020-12', 'c3', 'job-nationwide'],
+    ['Capital One', '2021-01', '2026-03', 'c2', 'job-capone'],
+    ['BNSF', '2026-04', null, 'c1', 'job-bnsf']
+  ];
+  const t = d => d ? new Date(d + '-01').getTime() : Date.now();
+  const start = t('2017-07'), end = Date.now(), total = end - start;
+  const bar = document.getElementById('tlbar');
+  let prevEnd = start;
+  jobs.forEach(([name, s, e, c, id]) => {
+    const gap = t(s) - prevEnd;
+    if (gap > 0) { const g = document.createElement('div'); g.style.flex = gap / total; g.style.background = 'var(--surface-2)'; bar.appendChild(g); }
+    const seg = document.createElement('a');
+    seg.className = 'tl-seg'; seg.href = '#' + id; seg.textContent = name; seg.title = name;
+    seg.style.flex = (t(e) - t(s)) / total; seg.style.background = 'var(--' + c + ')';
+    bar.appendChild(seg); prevEnd = t(e);
+  });
+
+  const yrs = document.getElementById('tlyears');
+  [2018, 2020, 2022, 2024, 2026].forEach(y => { const sp = document.createElement('span'); sp.textContent = y; sp.style.left = ((t(y + '-01') - start) / total * 100) + '%'; yrs.appendChild(sp); });
+
+  // reveal on scroll + count-up numbers
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in'); io.unobserve(en.target);
+    const n = en.target.querySelector('[data-count]');
+    if (n) { const goal = +n.dataset.count, suf = n.dataset.suffix || ''; let v = 0;
+      const step = () => { v += Math.max(1, Math.ceil(goal / 30)); n.textContent = Math.min(v, goal) + suf; if (v < goal) requestAnimationFrame(step); }; step(); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(x => io.observe(x));
+  setTimeout(() => document.querySelectorAll('.reveal').forEach(x => x.classList.add('in')), 2500);
+
   window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
 </script>
 </body>
