@@ -144,6 +144,9 @@
 
   footer { text-align: center; color: var(--faint); font: 12.5px "JetBrains Mono", monospace; padding: 48px 0 36px; }
 
+  .print-only { display: none; }
+  .copy-email.copied { background: var(--green); border-color: var(--green); color: #fff; }
+
   .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
   .reveal.in { opacity: 1; transform: none; }
 
@@ -167,6 +170,7 @@
     body { font-size: 10pt; }
     nav, .typed, .cta, .status, .companies, .impact, .services, .tl-bar, .tl-years, .sec-head .comment, details summary, footer, .contact-box, .svc .ico { display: none !important; }
     .reveal { opacity: 1 !important; transform: none !important; }
+    .print-only { display: block; font-size: 10pt; margin-bottom: 6px; }
     details > *:not(summary) { display: block !important; }
     .wrap { padding: 0; max-width: none; }
     .hero { display: block; padding: 0 0 8px; }
@@ -218,10 +222,11 @@
       <div class="status"><span class="pulse"></span> Open to new opportunities</div>
       <h1>Muninder Reddy Kandi</h1>
       <div class="title">Senior Software Engineer · Java Full Stack</div>
+      <p class="print-only">muninder.reddy.k@gmail.com · linkedin.com/in/muninder-kandi</p>
       <p class="pitch">I build the <b>secure, high-volume software</b> behind banking, railroad, insurance and healthcare operations, from <b>backend APIs</b> to <b>web apps</b> to <b>cloud deployments</b>. <b>9+ years</b> at companies like <b>Capital One, American Express and BNSF Railway</b>.</p>
       <div class="typed" aria-hidden="true"><span id="typed"></span><span class="caret"></span></div>
       <div class="cta">
-        <a class="btn primary" href="mailto:muninder.reddy.k@gmail.com">✉ Email me</a>
+        <button class="btn primary copy-email" type="button" data-email="muninder.reddy.k@gmail.com" title="Copy muninder.reddy.k@gmail.com">📋 Copy email</button>
         <a class="btn" href="https://www.linkedin.com/in/muninder-kandi/" target="_blank" rel="noopener">in LinkedIn</a>
         <a class="btn" href="Muninder-Reddy-Kandi-Resume.docx" download>↓ Download resume (Word)</a>
         <button class="btn" onclick="window.print()" title="Print or save this page as PDF">🖨 Print / PDF</button>
@@ -400,7 +405,7 @@
         <h3>Hiring for Java, Spring Boot or cloud roles?</h3>
         <p>Happy to share more details or set up a quick call.</p>
         <div class="cta" style="margin-top:14px">
-          <a class="btn primary" href="mailto:muninder.reddy.k@gmail.com">✉ muninder.reddy.k@gmail.com</a>
+          <button class="btn primary copy-email" type="button" data-email="muninder.reddy.k@gmail.com" title="Copy email address">📋 muninder.reddy.k@gmail.com</button>
           <a class="btn" href="https://www.linkedin.com/in/muninder-kandi/" target="_blank" rel="noopener">in LinkedIn</a>
           <a class="btn" href="Muninder-Reddy-Kandi-Resume.docx" download>↓ Word resume</a>
         </div>
@@ -469,6 +474,15 @@
   }), { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(x => io.observe(x));
   setTimeout(() => document.querySelectorAll('.reveal').forEach(x => x.classList.add('in')), 2500);
+
+  // copy email to clipboard
+  document.querySelectorAll('.copy-email').forEach(b => b.addEventListener('click', async () => {
+    const email = b.dataset.email, orig = b.textContent;
+    try { await navigator.clipboard.writeText(email); }
+    catch (e) { const t = document.createElement('textarea'); t.value = email; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    b.textContent = '✓ Email copied!'; b.classList.add('copied');
+    setTimeout(() => { b.textContent = orig; b.classList.remove('copied'); }, 2000);
+  }));
 
   window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
 </script>
